@@ -1,0 +1,67 @@
+
+# ============================================
+# VIDEOTECA DIGITAL
+# ============================================
+
+# Matriz con los datos del ejemplo
+# [Título, Año de Lanzamiento, Calificación, Género]
+
+videoteca = [
+    ["Interestelar", 2014, 9.0, "Ciencia Ficción"],
+    ["Avatar", 2009, 8.5, "Acción"],
+    ["Parásitos", 2019, 8.9, "Drama"],
+    ["The Batman", 2022, 8.1, "Acción"],
+    ["Encanto", 2021, 7.8, "Animación"],
+    ["Top Gun: Maverick", 2022, 8.7, "Acción"],
+    ["Duna", 2021, 8.3, "Ciencia Ficción"]
+]
+
+# ============================================
+# FUNCIÓN PARA CONTAR TÍTULOS
+# ============================================
+
+def contar_titulos(matriz, calificacion_minima, anio_limite):
+
+    contador = 0
+
+    for titulo in matriz:
+
+        anio = titulo[1]
+        calificacion = titulo[2]
+
+        # Verificar condiciones
+        if calificacion >= calificacion_minima and anio >= anio_limite:
+            contador += 1
+
+    return contador
+
+
+# ============================================
+# DATOS DE ENTRADA
+# ============================================
+
+calificacion_minima = 8.0
+anio_limite = 2020
+
+# ============================================
+# LLAMADO DE LA FUNCIÓN
+# ============================================
+
+resultado = contar_titulos(
+    videoteca,
+    calificacion_minima,
+    anio_limite
+)
+
+# ============================================
+# MOSTRAR RESULTADO
+# ============================================
+
+print("===================================")
+print(" VIDEOTECA DIGITAL ")
+print("===================================")
+
+print("Calificación mínima:", calificacion_minima)
+print("Año límite:", anio_limite)
+
+print("\nCantidad de títulos populares y recientes:", resultado)
